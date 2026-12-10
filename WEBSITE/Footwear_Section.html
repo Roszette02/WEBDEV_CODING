@@ -1,0 +1,151 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <link rel="stylesheet" href="Shop_Page.css">
+
+</head>
+
+<body>
+<section>
+
+  <h2>Shop the Collection</h2>
+  <p>Explore our latest arrivals and everyday essentials, crafted for comfort and made to last.</p>
+
+</section>
+
+    <br><br>
+
+        <header>
+        <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+    </header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<h2>Categories</h2>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button onclick="window.location.href='Shop_Page.html'">All</button>
+        <button onclick="window.location.href='Tops_Section.html'">Tops</button>
+        <button onclick="window.location.href='Bottoms_Section.html'">Bottoms</button>
+        <button onclick="window.location.href='Outwear_Section.html'">Outwear</button>
+        <button onclick="window.location.href='Footwear_Section.html'">Footwear</button>
+        <button onclick="window.location.href='Accessories_Section.html'">Accessories</button>
+</section>
+
+<section>
+<h2 style="text-align: center;">Footwear</h2>
+</section>  
+
+<section class="products">
+    <div class="product-card">
+        <img src="https://static.pullandbear.net/assets/public/c431/e393/8d9e4a398ccb/6e0cfbd14d9a/12001640124-A7M/12001640124-A7M.jpg?ts=1772616879410&w=594&f=auto" alt="Lace-Up Lug Boots" style="height: fit-content;">
+        <h3>Lace-Up Lug Boots</h3>
+        <p>₱399.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://www.etq-amsterdam.com/cdn/shop/files/LT01CourtLiteSuedeChocolate-1.jpg?v=1792422454&width=640" alt="Suede Court Sneakers" style="height: fit-content;">
+        <h3>Suede Court Sneakers</h3>
+        <p>₱349.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://www.disturbia.co.uk/cdn/shop/files/FO6317-UK6_2.jpg?v=1792754421&width=1600" alt="Tall Buckle Combat Boots" style="height: fit-content;">
+        <h3>Tall Buckle Combat Boots</h3>
+        <p>₱499.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F41400s.jpg?im=Resize,width=750" alt="Chunky Penny Loafers" style="height: fit-content;">
+        <h3>Chunky Penny Loafers</h3>
+        <p>₱299.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.urbndata.com/is/image/UrbanOutfitters/50564046_010_b?$xlarge$&fit=constrain&fmt=webp&qlt=80&wid=960" alt="Strappy Platform Sandals" style="height: fit-content;">
+        <h3>Strappy Platform Sandals</h3>
+        <p>₱249.00</p>
+        <button>Add to Cart</button>
+    </div>
+</section>
+
+
+
+<header>
+    <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+</header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button onclick="window.location.href='Shop_Page.html'">All</button>
+        <button onclick="window.location.href='Tops_Section.html'">Tops</button>
+        <button onclick="window.location.href='Bottoms_Section.html'">Bottoms</button>
+        <button onclick="window.location.href='Outwear_Section.html'">Outwear</button>
+        <button onclick="window.location.href='Footwear_Section.html'">Footwear</button>
+        <button onclick="window.location.href='Accessories_Section.html'">Accessories</button>
+</section>
+    
+</body>
+
+<script>
+  let buttons = document.querySelectorAll(".product-card button");
+
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+      let card = this.closest(".product-card");
+      let item = {
+        name: card.querySelector("h3").innerText,
+        price: card.querySelector("p").innerText,
+        image: card.querySelector("img").src
+      };
+
+      let savedCart = localStorage.getItem("myCart");
+      let cart = [];
+      if (savedCart != null) {
+        cart = JSON.parse(savedCart);
+      }
+
+      cart.push(item);
+      localStorage.setItem("myCart", JSON.stringify(cart));
+
+      alert(item.name + " added to cart!");
+    };
+  }
+
+</script>
+
+
+
+</html>

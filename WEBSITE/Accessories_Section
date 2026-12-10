@@ -1,0 +1,159 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <link rel="stylesheet" href="Shop_Page.css">
+
+</head>
+
+<body>
+<section>
+
+  <h2>Shop the Collection</h2>
+  <p>Explore our latest arrivals and everyday essentials, crafted for comfort and made to last.</p>
+
+</section>
+
+    <br><br>
+
+        <header>
+        <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+    </header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<h2>Categories</h2>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button onclick="window.location.href='Shop_Page.html'">All</button>
+        <button onclick="window.location.href='Tops_Section.html'">Tops</button>
+        <button onclick="window.location.href='Bottoms_Section.html'">Bottoms</button>
+        <button onclick="window.location.href='Outwear_Section.html'">Outwear</button>
+        <button onclick="window.location.href='Footwear_Section.html'">Footwear</button>
+        <button onclick="window.location.href='Accessories_Section.html'">Accessories</button>
+</section>
+
+<section>
+<h2 style="text-align: center;">Accessories</h2>
+</section>  
+
+<section class="products">
+    <div class="product-card">
+        <img src="https://image.uniqlo.com/UQ/ST3/ph/imagesgoods/485677/sub/phgoods_485677_sub3_3x4.jpg?width=400" alt="Canvas Tote Bag" style="height: fit-content;">
+        <h3>Canvas Tote Bag</h3>
+        <p>₱89.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://lulub.co.uk/cdn/shop/files/chunky-gold-large-hoop-earrings-ripple-322531.jpg?v=1749572241&width=1000" alt="Chunky Gold Hoops" style="height: fit-content;">
+        <h3>Chunky Gold Hoops</h3>
+        <p>₱59.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://edikted.co.uk/cdn/shop/files/Edikted_Lookbook_09_24_202542699copy.jpg?v=1759157991&width=1200" alt="Faux Leather Belt" style="height: fit-content;">
+        <h3>Faux Leather Belt</h3>
+        <p>₱79.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://static.zara.net/assets/public/4911/05a1/96eb44089840/4ec658c62d54/04988304802-a1/04988304802-a1.jpg?ts=1789734431470&w=1024" alt="Washed Cotton Cap" style="height: fit-content;">
+        <h3>Washed Cotton Cap</h3>
+        <p>₱99.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://www.retrospectacle.co.uk/cdn/shop/files/Desert2100001Sunglasses.png?v=1784204309&width=800" alt="Retro Oval Sunglasses" style="height: fit-content;">
+        <h3>Retro Oval Sunglasses</h3>
+        <p>₱69.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://www.shopandi.com/cdn/shop/products/xl-matte-claw-clips-multiple-colors-claw-clips-912274.jpg?crop=center&height=1950&v=1704921665&width=1300" alt="Matte Claw Clip" style="height: fit-content;">
+        <h3>Matte Claw Clip</h3>
+        <p>₱49.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+</section>
+
+
+
+<header>
+    <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+</header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button onclick="window.location.href='Shop_Page.html'">All</button>
+        <button onclick="window.location.href='Tops_Section.html'">Tops</button>
+        <button onclick="window.location.href='Bottoms_Section.html'">Bottoms</button>
+        <button onclick="window.location.href='Outwear_Section.html'">Outwear</button>
+        <button onclick="window.location.href='Footwear_Section.html'">Footwear</button>
+        <button onclick="window.location.href='Accessories_Section.html'">Accessories</button>
+</section>
+    
+</body>
+
+<script>
+  let buttons = document.querySelectorAll(".product-card button");
+
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+      let card = this.closest(".product-card");
+      let item = {
+        name: card.querySelector("h3").innerText,
+        price: card.querySelector("p").innerText,
+        image: card.querySelector("img").src
+      };
+
+      let savedCart = localStorage.getItem("myCart");
+      let cart = [];
+      if (savedCart != null) {
+        cart = JSON.parse(savedCart);
+      }
+
+      cart.push(item);
+      localStorage.setItem("myCart", JSON.stringify(cart));
+
+      alert(item.name + " added to cart!");
+    };
+  }
+
+</script>
+
+
+
+</html>

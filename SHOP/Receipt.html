@@ -1,0 +1,72 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>THREADS</h1>
+    <p>ONLINE CLOTHING STORE</p>
+    <p>ORDER CONFIRMED</p>
+    <h4>Thank you for your order!</h4>
+    <p>Your purchase has been recorded.</p>
+
+ <h2>ORDER INFORMATION</h2>
+<p>Order Number</p>
+
+ <script>
+
+        function generateOrderNumber() {
+    let orderCount = Number(localStorage.getItem("orderCount")) || 0;
+
+    orderCount++;
+
+    localStorage.setItem("orderCount", orderCount);
+
+    return "#TH-" + String(orderCount).padStart(3, "0");
+}
+let orderNumber = generateOrderNumber();
+
+console.log(orderNumber);
+    </script>
+ 
+ <p>Date</p>
+ 
+ <h2>CUSTOMER INFORMATION</h2>
+<label for="">Customer Name</label>
+name
+<label for="">Email Address</label>
+email
+
+<h2>Delivery Address</h2>
+address
+
+<h2>ORDER DETAILS</h2>
+
+Item	Qty	Price
+Oversized Shirt	2	₱900
+Cargo Pants	1	₱650
+
+
+Subtotal
+
+₱1,550.00
+
+Shipping Fee
+
+₱50.00
+
+TOTAL PAID
+₱1,600.00
+
+
+PAYMENT INFORMATION
+Payment Method
+
+GCash
+
+THANK YOU!
+We appreciate your purchase at THREADS.
+
+</body>
+</html>

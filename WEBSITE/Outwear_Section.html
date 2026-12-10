@@ -1,0 +1,158 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <link rel="stylesheet" href="Shop_Page.css">
+
+</head>
+
+<body>
+<section>
+
+  <h2>Shop the Collection</h2>
+  <p>Explore our latest arrivals and everyday essentials, crafted for comfort and made to last.</p>
+
+</section>
+
+    <br><br>
+
+        <header>
+        <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+    </header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<h2>Categories</h2>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button onclick="window.location.href='Shop_Page.html'">All</button>
+        <button onclick="window.location.href='Tops_Section.html'">Tops</button>
+        <button onclick="window.location.href='Bottoms_Section.html'">Bottoms</button>
+        <button onclick="window.location.href='Outwear_Section.html'">Outwear</button>
+        <button onclick="window.location.href='Footwear_Section.html'">Footwear</button>
+        <button onclick="window.location.href='Accessories_Section.html'">Accessories</button>
+</section>
+
+<section>
+<h2 style="text-align: center;">Outwear</h2>
+</section>  
+
+<section class="products">
+    <div class="product-card">
+        <img src="https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F69957s.jpg?im=Resize,width=750" alt="Cropped Denim Jacket" style="height: fit-content;">
+        <h3>Cropped Denim Jacket</h3>
+        <p>₱349.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8a0359f8-0cf6-4324-b443-a346a2a2fce2/AS+W+NK+STDO+FLC+LW+STD+FZ+HDY.png" alt="Zip-Up Fleece Hoodie" style="height: fit-content;">
+        <h3>Zip-Up Fleece Hoodie</h3>
+        <p>₱299.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/F29062s2.jpg?im=Resize,width=750" alt="Faux Leather Moto Jacket" style="height: fit-content;">
+        <h3>Faux Leather Moto Jacket</h3>
+        <p>₱399.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://xcdn.next.co.uk/common/items/default/default/itemimages/3_4Ratio/product/lge/Y39013s4.jpg?im=Resize,width=480" alt="Button-Down Knit Cardigan" style="height: fit-content;">
+        <h3>Button-Down Knit Cardigan</h3>
+        <p>₱249.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://images.asos-media.com/products/asos-design-oversized-bomber-jacket-in-khaki/208648266-1-khaki?$n_960w$&wid=952&fit=constrain" alt="Oversized Bomber Jacket" style="height: fit-content;">
+        <h3>Oversized Bomber Jacket</h3>
+        <p>₱379.00</p>
+        <button>Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+        <img src="https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco,u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a4460809-5e22-4397-9a7f-9b44e8671647/W+RNWY+LT+WT+JACKET.png" alt="Lightweight Windbreaker" style="height: fit-content;">
+        <h3>Lightweight Windbreaker</h3>
+        <p>₱279.00</p>
+        <button>Add to Cart</button>
+    </div>
+</section>
+
+
+
+<header>
+    <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+</header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button onclick="window.location.href='Shop_Page.html'">All</button>
+        <button onclick="window.location.href='Tops_Section.html'">Tops</button>
+        <button onclick="window.location.href='Bottoms_Section.html'">Bottoms</button>
+        <button onclick="window.location.href='Outwear_Section.html'">Outwear</button>
+        <button onclick="window.location.href='Footwear_Section.html'">Footwear</button>
+        <button onclick="window.location.href='Accessories_Section.html'">Accessories</button>
+</section>
+    
+</body>
+
+<script>
+  let buttons = document.querySelectorAll(".product-card button");
+
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+      let card = this.closest(".product-card");
+      let item = {
+        name: card.querySelector("h3").innerText,
+        price: card.querySelector("p").innerText,
+        image: card.querySelector("img").src
+      };
+
+      let savedCart = localStorage.getItem("myCart");
+      let cart = [];
+      if (savedCart != null) {
+        cart = JSON.parse(savedCart);
+      }
+
+      cart.push(item);
+      localStorage.setItem("myCart", JSON.stringify(cart));
+
+      alert(item.name + " added to cart!");
+    };
+  }
+
+</script>
+
+
+
+</html>

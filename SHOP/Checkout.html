@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+</head>
+<body>
+    <h1>THREADS</h1> 
+
+    <h2>CHECKOUT</h2>
+    <p>Complete your order below.</p> 
+
+    <h3>Customer Information</h3> 
+
+    <label for="fname">Full Name </label> <br>
+    <input type="text" name="" id="fname" placeholder="Enter your full name" required>  <br>  <br>
+
+    <label for="email">Email</label> <br>
+    <input type="email" id="email" placeholder="example@email.com" required>
+    <br><br>
+
+    <label for="number">Contact Number </label> <br>
+    <input type="number" name="" id="number" placeholder="09XX XXX XXX" required>  <br>  <br>
+
+     <h3>Delivery Information</h3> 
+
+    <label for="fname">Complete Address </label> <br>
+    <address length="12" width="12" placeholder="Enter your full name" required></address>
+    
+    <h3>Payment Method</h3>
+
+    <label>
+    <input type="radio" name="payment" value="GCash">GCash
+    </label> <br>
+
+    <label>
+    <input type="radio" name="payment" value="COD">Cash on Delivery
+    </label> <br>
+
+    <h3>Order Summary</h3>
+
+    <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+    <p>Shipping Fee: <span id="subtotal">₱0.00</span></p>
+
+    <p>Total Amount: <span id="subtotal">₱0.00</span></p><p>
+
+    <button onclick="order()">PLACE ORDER</button>
+
+    <button onclick="cancel()">CANCEL</button>
+
+   
+
+</body>
+</html>
