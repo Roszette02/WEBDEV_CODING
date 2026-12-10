@@ -1,0 +1,91 @@
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="Login_Sign_in.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="Login_Sign_in.css">
+
+    
+<h1>Login</h1>
+
+<h3>Welcome back to THREAD!</h3>
+
+</head>
+
+
+
+<body>
+
+<style>
+    
+</style>
+
+    <form action="HomePage.html">
+
+        <fieldset>
+
+     <label for="username">Username</label>
+     <input type="text" name="" id="username" required="text"> <br><br>
+
+     <label for="password">Password</label>
+     <input type="password" name="" id="password" required="password"> <br>
+
+        </fieldset>
+
+        <br>
+
+     <button onclick="login()">Login</button>
+
+
+
+    </form>
+
+
+    <p>Don't have an account? <a href="Sign_in_Page.html">create</a> one!</p>
+
+    <br><br>
+
+    <!-- LINKS -->
+
+<div>
+
+    <a href="HomePage.html">Home</a> <br>
+    
+    <a href="Shop_Page.html">Shop</a> <br>
+
+    <a href="Contact_Us_Page.html">Contact Us</a> <br>
+    
+    <a href="About_Us_Page.html">About Us</a> <br>
+
+
+    
+</div>
+
+    <script>
+
+function login() {
+
+    let user = document.getElementById("username").value;
+    let password = document.getElementById("confirmpassword").value;
+
+
+    let storedUser = localStorage.getItem("savedUsername");
+    let storedPass = localStorage.getItem("savedPassword");
+
+
+    if (user === storedUser && password === storedPass && user !== "") {
+        alert("Welcome Back to THREAD");
+    } else {
+        alert("Incorrect Username or Password");
+    }
+}
+
+    </script>
+
+
+    
+</body>
+
+</html>

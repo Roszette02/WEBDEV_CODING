@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="Shopping_Cart.css">
+</head>
+<body>
+
+    <header>
+        <h2>MyShop</h2>
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="Shop_Page.html">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+    </header>
+
+    <h2>Your Shopping Cart</h2>
+
+    <section id="cart-items" class="products"></section>
+
+    <button onclick="clearCart()">Clear Cart</button>
+
+</body>
+
+<script>
+  const container = document.getElementById('cart-items');
+  const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+
+  container.innerHTML = cart.length
+    ? cart.map(item => `
+        <div class="product-card">
+          <img src="${item.image}" alt="${item.name}">
+          <h3>${item.name}</h3>
+          <p>${item.price}</p>
+        </div>
+      `).join('')
+    : '<p>Your cart is empty.</p>';
+
+  function clearCart() {
+    localStorage.removeItem('myCart');
+    container.innerHTML = '<p>Your cart is empty.</p>';
+  }
+</script>
+
+</html>
