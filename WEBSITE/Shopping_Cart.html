@@ -25,26 +25,37 @@
 
     <button onclick="clearCart()">Clear Cart</button>
 
+    <button onclick="checkout()">Proceed to Checkout</button>
+
 </body>
 
 <script>
-  const container = document.getElementById('cart-items');
-  const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+  let cartBox = document.getElementById("cart-items");
+  let items = JSON.parse(localStorage.getItem("myCart"));
 
-  container.innerHTML = cart.length
-    ? cart.map(item => `
-        <div class="product-card">
-          <img src="${item.image}" alt="${item.name}">
-          <h3>${item.name}</h3>
-          <p>${item.price}</p>
-        </div>
-      `).join('')
-    : '<p>Your cart is empty.</p>';
+  if (items == null || items.length == 0) {
+    cartBox.innerHTML = "<p>Your cart is empty.</p>";
+  } else {
+    let output = "";
+    for (let i = 0; i < items.length; i++) {
+      output = output + '<div class="product-card">';
+      output = output + '<img src="' + items[i].image + '" alt="' + items[i].name + '">';
+      output = output + '<h3>' + items[i].name + '</h3>';
+      output = output + '<p>' + items[i].price + '</p>';
+      output = output + '</div>';
+    }
+    cartBox.innerHTML = output;
+  }
 
   function clearCart() {
-    localStorage.removeItem('myCart');
-    container.innerHTML = '<p>Your cart is empty.</p>';
+    localStorage.removeItem("myCart");
+    cartBox.innerHTML = "<p>Your cart is empty.</p>";
   }
+
+  function checkout() {
+    window.location.href = "Receipt.html";
+}
 </script>
+
 
 </html>

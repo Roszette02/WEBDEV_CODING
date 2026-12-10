@@ -1,0 +1,137 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+
+    <link rel="stylesheet" href="Shop_Page.css">
+
+</head>
+
+<body>
+<section>
+
+  <h2>Shop the Collection</h2>
+  <p>Explore our latest arrivals and everyday essentials, crafted for comfort and made to last.</p>
+
+</section>
+
+    <br><br>
+
+        <header>
+        <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="#">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+    </header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+<h2>Categories</h2>
+
+<section class="categories">
+        <h3>Categories</h3>
+
+        <button>All</button>
+        <button src="Tops_Section.html">Tops</button>
+        <button src="Bottoms_Section.html">Bottoms</button>
+        <button>Outwear</button>
+        <button>Footwear</button>
+        <button>Accessories</button>
+</section>
+
+<section>
+<h2 style="text-align: center;">Tops</h2>
+</section>  
+
+<section class="products">
+
+        <div class="product-card">
+             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdoG8uIhOOAGWkWgg--ZuVdj9jA-1Of8tkXYm56CtZ-A&s=10" alt="Product" style="height: fit-content;">
+            <h3>Boots</h3>
+            <p>₱899.00</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+             <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuGIKvLCdGfV9TlpxtB3ivFmEh9sFb7mYDi-2cEhhWNg&s" alt="Product" style="height: fit-content;">
+            <h3>Classic Sneakers</h3>
+            <p id="price">₱1,299.00</p>
+            <button>Add to Cart</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTNTTCIbw1Yon8IuvWxBgCW6niJFP7BkgEWpi1nT0Q7uw&s" alt="Product" style="height: fit-content;">
+            <h3>Long Combat Boots</h3>
+            <p>₱350.00</p>
+            <button>Add to Cart</button>
+        </div>
+</section>
+
+
+<header>
+    <h2>Shop</h2>
+
+        <nav>
+            <a href="HomePage.html">Home</a>
+            <a href="#">Products</a>
+            <a href="About_Us_Page.html">About</a>
+            <a href="Shopping_Cart.html">Cart 🛒</a>
+        </nav>
+</header>
+
+    <div class="search">
+        <input type="text" placeholder="Search products...">
+        <button>Search</button>
+    </div>
+
+    <section class="categories">
+        <h3>Categories</h3>
+
+        <button>All</button>
+        <button>Tops</button>
+        <button>Bottoms</button>
+        <button>Outwear</button>
+        <button>Footwear</button>
+        <button>Accessories</button>
+    </section>
+    
+</body>
+
+<script>
+  let buttons = document.querySelectorAll(".product-card button");
+
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+      let card = this.closest(".product-card");
+      let item = {
+        name: card.querySelector("h3").innerText,
+        price: card.querySelector("p").innerText,
+        image: card.querySelector("img").src
+      };
+
+      let savedCart = localStorage.getItem("myCart");
+      let cart = [];
+      if (savedCart != null) {
+        cart = JSON.parse(savedCart);
+      }
+
+      cart.push(item);
+      localStorage.setItem("myCart", JSON.stringify(cart));
+
+      alert(item.name + " added to cart!");
+    };
+  }
+
+</script>
+
+
+
+</html>

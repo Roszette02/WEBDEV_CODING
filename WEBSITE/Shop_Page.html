@@ -40,7 +40,7 @@
         <h3>Categories</h3>
 
         <button>All</button>
-        <button>Tops</button>
+        <button src="Tops_Section.html">Tops</button>
         <button>Bottoms</button>
         <button>Outwear</button>
         <button>Footwear</button>
@@ -359,25 +359,32 @@
 </body>
 
 <script>
-  document.querySelectorAll('.product-card button').forEach(button => {
-    button.onclick = () => {
-      const card = button.closest('.product-card');
-      const item = {
-        name: card.querySelector('h3').innerText,
-        price: card.querySelector('p').innerText,
-        image: card.querySelector('img').src
+  let buttons = document.querySelectorAll(".product-card button");
+
+  for (let i = 0; i < buttons.length; i++) {
+    buttons[i].onclick = function() {
+      let card = this.closest(".product-card");
+      let item = {
+        name: card.querySelector("h3").innerText,
+        price: card.querySelector("p").innerText,
+        image: card.querySelector("img").src
       };
 
-      const cart = JSON.parse(localStorage.getItem('myCart')) || [];
+      let savedCart = localStorage.getItem("myCart");
+      let cart = [];
+      if (savedCart != null) {
+        cart = JSON.parse(savedCart);
+      }
+
       cart.push(item);
-      localStorage.setItem('myCart', JSON.stringify(cart));
+      localStorage.setItem("myCart", JSON.stringify(cart));
 
-      alert(`${item.name} added to cart!`);
+      alert(item.name + " added to cart!");
     };
-  });
+  }
 
-  
 </script>
+
 
 
 </html>
