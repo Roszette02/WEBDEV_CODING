@@ -1,29 +1,45 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Receipt</title>
-    <link rel="stylesheet" href="Shopping_Cart.css">
+    <link rel="stylesheet" href="Receipt.css">
 </head>
 
 <body>
     <h1>THREADS</h1>
     <p>ONLINE CLOTHING STORE</p>
+
     <p>ORDER CONFIRMED</p>
     <h4>Thank you for your order!</h4>
     <p>Your purchase has been recorded.</p>
 
+    <p>Order Number: <span id="orderNumber"></span></p>
+    <p>Order Date: <span id="date"></span></p>
+
     <h2>CUSTOMER DETAILS</h2>
 
-    <p>Order Number: <span id="orderNumber"></span></p>
-    <p>Customer: <span id="customer"></span></p>
+    <p>Full Name: <span id="customer"></span></p>  <!-- customer java - fname html -->
     <p>Email: <span id="email"></span></p>
-    <p>Address: <span id="address"></span></p>
-    <p>Date: <span id="date"></span></p>
+    <p>Contact Number: <span id="number"></span></p>
+
+    <h2>Delivery Information</h2>
+
+    <p>Delivery Address: <span id="address"></span></p>
+    <p>Payment Method: <span id="payment"></span></p>
+
+    <h2>ORDER SUMMARY</h2>
+
+    <div id="ordered-items"></div>
+
+    <p>Subtotal: <span id="subtotal"></span></p>
+    <p>Shipping Fee: <span id="shipping"></span></p>
+    <h3>Total Amount: <span id="total"></span></h3>
 
     <script>
-        //order number
+        // order number 
         function generateOrderNumber() {
             let orderCount = Number(localStorage.getItem("orderCount")) || 0;
 
@@ -38,33 +54,42 @@
 
         document.getElementById("orderNumber").textContent = orderNumber;
 
+        // display customer infp
+        document.getElementById("customer").textContent = localStorage.getItem("customer");
+        document.getElementById("email").textContent = localStorage.getItem("email");
+        document.getElementById("number").textContent = localStorage.getItem("number");
+        document.getElementById("address").textContent = localStorage.getItem("address");
+        document.getElementById("payment").textContent = localStorage.getItem("payment");
+        document.getElementById("date").textContent = localStorage.getItem("orderDate");
 
-        // customer info
-        document.getElementById("customer").textContent =
-            localStorage.getItem("customer");
+        //ordered products
+        let items = JSON.parse(localStorage.getItem("selectedCart")) || [];
 
-        document.getElementById("email").textContent =
-            localStorage.getItem("email");
+        let output = "";
 
-        document.getElementById("address").textContent =
-            localStorage.getItem("address");
+        for (let i = 0; i < items.length; i++) {
 
+            let price = parseFloat(String(items[i].price).replace("₱", ""));
 
-        //purchase ddate
-        let purchaseDate = localStorage.getItem("purchaseDate");
-
-        if (!purchaseDate) {
-            purchaseDate = new Date().toISOString();
-            localStorage.setItem("purchaseDate", purchaseDate);
+            output = output + "<p>" + items[i].name +
+                " - ₱" + price.toFixed(2) + "</p>";
         }
 
-        document.getElementById("date").textContent =
-            new Date(purchaseDate).toLocaleDateString("en-PH", {
-                year: "numeric",
-                month: "long",
-                day: "numeric"
-            });
+document.getElementById("ordered-items").innerHTML = output;
+
+        // display rrder amounts
+        let subtotal = Number(localStorage.getItem("subtotal"));
+        let shipping = Number(localStorage.getItem("shipping"));
+        let total = Number(localStorage.getItem("total"));
+
+        document.getElementById("subtotal").textContent = "₱" + subtotal.toFixed(2);
+
+        document.getElementById("shipping").textContent = "₱" + shipping.toFixed(2);
+
+        document.getElementById("total").textContent = "₱" + total.toFixed(2);
     </script>
+
+    <h2>THANK YOU FOR SHOPPING!</h2>
 
 </body>
 </html>
