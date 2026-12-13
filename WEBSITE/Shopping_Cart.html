@@ -10,52 +10,168 @@
 <body>
 
     <header>
-        <h2>MyShop</h2>
-        <nav>
-            <a href="HomePage.html">Home</a>
-            <a href="Shop_Page.html">Products</a>
-            <a href="About_Us_Page.html">About</a>
-            <a href="Shopping_Cart.html">Cart 🛒</a>
-        </nav>
+     <h2>MyShop</h2>
+     <nav>
+        <a href="HomePage.html">Home</a>
+        <a href="Shop_Page.html">Products</a>
+        <a href="About_Us_Page.html">About</a>
+        <a href="Shopping_Cart.html">Cart 🛒</a>
+    </nav>
     </header>
 
     <h2>Your Shopping Cart</h2>
 
-    <section id="cart-items" class="products"></section>
+    <label>
+    <input type="checkbox" id="select-all">Select All 
+    </label>
 
+    
+
+<section id="cart-items" class="products"></section>
+
+    <!-- display subtotal -->
+    <h3 id="subtotal">Subtotal: ₱0.00</h3>
+
+    <button onclick="removeSelected()">Remove Selected</button>
     <button onclick="clearCart()">Clear Cart</button>
-
     <button onclick="checkout()">Proceed to Checkout</button>
 
-</body>
+    <script>
+     let cartBox = document.getElementById("cart-items");
+     let subtotalBox = document.getElementById("subtotal");
 
-<script>
-  let cartBox = document.getElementById("cart-items");
-  let items = JSON.parse(localStorage.getItem("myCart"));
-
-  if (items == null || items.length == 0) {
-    cartBox.innerHTML = "<p>Your cart is empty.</p>";
-  } else {
-    let output = "";
-    for (let i = 0; i < items.length; i++) {
-      output = output + '<div class="product-card">';
-      output = output + '<img src="' + items[i].image + '" alt="' + items[i].name + '">';
-      output = output + '<h3>' + items[i].name + '</h3>';
-      output = output + '<p>' + items[i].price + '</p>';
-      output = output + '</div>';
+     let items = JSON.parse(localStorage.getItem("myCart"));
+     if (items == null) { //prevents errors when the cart has no saved products.
+    items = [];
     }
-    cartBox.innerHTML = output;
-  }
 
-  function clearCart() {
+     let total = 0;
+
+     if (items == null || items.length == 0) {
+            cartBox.innerHTML = "<p>Your cart is empty.</p>";
+     } else {
+     let output = "";
+
+     for (let i = 0; i < items.length; i++) {
+
+     let price = parseFloat(String(items[i].price).replace("₱", ""));
+
+    output = output + '<div class="product-card">';
+    output = output + '<input type="checkbox" class="select-item" checked>';  // Checkbox - allows customers to select or deselect a product.
+    output = output + '<img src="' + items[i].image + '" alt="' + items[i].name + '">';
+    output = output + '<h3>' + items[i].name + '</h3>';
+    output = output + '<p>₱' + price.toFixed(2) + '</p>';
+    output = output + '</div>';
+
+    
+total = total + price;
+     }
+
+     cartBox.innerHTML = output;
+     }
+
+     document.getElementById("select-all").onchange = function() {
+
+    let checkboxes = document.querySelectorAll(".select-item");
+
+    for (let i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = this.checked;
+    }
+
+    calculateSubtotal();
+
+};
+
+    function calculateSubtotal() {
+
+    let checkboxes = document.querySelectorAll(".select-item");
+
+    total = 0;
+
+    for (let i = 0; i < checkboxes.length; i++) {
+
+        if (checkboxes[i].checked) {
+
+            let price = parseFloat(String(items[i].price).replace("₱", ""));
+
+            total = total + price;
+        }
+    }
+
+    subtotalBox.innerHTML = "Subtotal: ₱" + total.toFixed(2);
+}
+
+     let checkboxes = document.querySelectorAll(".select-item");
+
+for (let i = 0; i < checkboxes.length; i++) {
+
+    checkboxes[i].onchange = function() {
+
+        calculateSubtotal();
+
+        let selected = document.querySelectorAll(".select-item:checked"); // update SELECT All (selected products)
+
+        document.getElementById("select-all").checked =
+            selected.length === checkboxes.length;
+    };
+
+}
+     calculateSubtotal(); // Display initial subtotal
+
+     function removeSelected() {
+
+    let checkboxes = document.querySelectorAll(".select-item");
+
+    let updatedItems = [];
+
+    // Keep only products that are NOT checked
+    for (let i = 0; i < checkboxes.length; i++) {
+
+        if (!checkboxes[i].checked) {
+            updatedItems.push(items[i]);
+        }
+    }
+
+    // Save the remaining products
+    localStorage.setItem("myCart", JSON.stringify(updatedItems));
+
+    // Refresh the cart
+    location.reload();
+}
+
+     function clearCart() {
+
     localStorage.removeItem("myCart");
-    cartBox.innerHTML = "<p>Your cart is empty.</p>";
-  }
+    localStorage.removeItem("selectedCart");
 
-   function checkout() {
+    cartBox.innerHTML = "<p>Your cart is empty.</p>";
+    subtotalBox.innerHTML = "Subtotal: ₱0.00";
+
+    document.getElementById("select-all").checked = false;
+}
+
+    function checkout() {
+
+    let checkboxes = document.querySelectorAll(".select-item");
+    let selectedItems = [];
+
+    for (let i = 0; i < checkboxes.length; i++) { // get products with checked boxes
+
+        if (checkboxes[i].checked) {
+            selectedItems.push(items[i]);
+        }
+    }
+
+    if (selectedItems.length === 0) { // prevent checkout if no products are selected
+        alert("Please select at least one product.");
+        return;
+    }
+
+    localStorage.setItem("selectedCart", JSON.stringify(selectedItems)); // save
+
     window.location.href = "Checkout.html";
 }
-</script>
+    </script>
 
-
+</body>
 </html>
