@@ -109,11 +109,6 @@
         </nav>
 </header>
 
-    <div class="search">
-        <input type="text" placeholder="Search products...">
-        <button>Search</button>
-    </div>
-
 <section class="categories">
         <h3>Categories</h3>
 
@@ -154,6 +149,26 @@
 
 </script>
 
+<script>
+function search() {
 
+
+    let input = document.getElementById("searchInput").value.toLowerCase();
+
+    let cards = document.querySelectorAll(".product-card");
+
+    for (let i = 0; i < cards.length; i++) {
+
+        let name = cards[i].querySelector("h3").innerText.toLowerCase();
+
+
+        if (name.includes(input)) {
+            cards[i].style.display = "block"; 
+        } else {
+            cards[i].style.display = "none"; 
+        }
+    }
+}
+</script>
 
 </html>
