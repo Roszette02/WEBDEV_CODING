@@ -56,7 +56,32 @@
 
     <script>
 
-    // Save checkout information
+    // get only the selected products (shopping cart)
+    let items = JSON.parse(localStorage.getItem("selectedCart")) || [];
+
+    let subtotal = 0;
+    let shipping = 50;
+    let total = 0;
+
+    // subtotal
+    if (items != null) {
+        for (let i = 0; i < items.length; i++) {
+
+        let price = parseFloat(String(items[i].price).replace("₱", ""));
+
+        subtotal = subtotal + price;
+        }
+    }
+
+    // total amount
+    total = subtotal + shipping;
+
+    document.getElementById("subtotal").innerHTML = "₱" + subtotal.toFixed(2);
+    document.getElementById("shipping").innerHTML = "₱" + shipping.toFixed(2);
+    document.getElementById("total").innerHTML = "₱" + total.toFixed(2);
+
+
+    // ssave checkout info
     document.getElementById("checkoutForm").addEventListener("submit", function(event) {
 
         event.preventDefault();
@@ -66,16 +91,16 @@
         let number = document.getElementById("number").value;
         let address = document.getElementById("address").value;
 
-        let payment = document.querySelector('input[name="payment"]:checked').value;
+    let payment = document.querySelector('input[name="payment"]:checked').value;
 
-        // Get actual purchase date
+        // actual purchase date
         let orderDate = new Date().toLocaleDateString("en-PH", {
             year: "numeric",
             month: "long",
             day: "numeric"
         });
 
-        // Save information
+        // customer info
         localStorage.setItem("customer", customer);
         localStorage.setItem("email", email);
         localStorage.setItem("number", number);
@@ -83,7 +108,12 @@
         localStorage.setItem("payment", payment);
         localStorage.setItem("orderDate", orderDate);
 
-        // Proceed to receipt
+        // save order amountss
+        localStorage.setItem("subtotal", subtotal);
+        localStorage.setItem("shipping", shipping);
+        localStorage.setItem("total", total);
+
+        // go to receipt
         window.location.href = "Receipt.html";
 
     });
@@ -93,6 +123,7 @@
     }
 
     </script>
+
 
 </body>
 </html>
