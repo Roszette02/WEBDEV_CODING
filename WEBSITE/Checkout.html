@@ -3,53 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Checkout</title>
+    <title>THREADS - Checkout</title>
+    <link rel="stylesheet" href="Checkout.css">
 </head>
+
 <body>
-    <h1>THREADS</h1> 
+
+    <h1>THREADS</h1>
+    <p>ONLINE CLOTHING STORE</p>
 
     <h2>CHECKOUT</h2>
-    <p>Complete your order below.</p> 
+    <p>Complete your order below.</p>
 
-    <h3>Customer Information</h3> 
+    <form id="checkoutForm">
+        <h3>Customer Information</h3>
 
-    <label for="fname">Full Name </label> <br>
-    <input type="text" name="" id="fname" placeholder="Enter your full name" required>  <br>  <br>
+        <label for="fname">Full Name</label><br>
+        <input type="text" id="fname" placeholder="Enter your full name" required> <br><br>
 
-    <label for="email">Email</label> <br>
-    <input type="email" id="email" placeholder="example@email.com" required>
-    <br><br>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" placeholder="example@email.com" required><br><br>
 
-    <label for="number">Contact Number </label> <br>
-    <input type="number" name="" id="number" placeholder="09XX XXX XXX" required>  <br>  <br>
+        <label for="number">Contact Number</label><br>
+        <input type="tel" id="number" placeholder="09XX XXX XXXX" required><br><br>
 
-     <h3>Delivery Information</h3> 
+        <h3>Delivery Information</h3>
 
-    <label for="fname">Complete Address </label> <br>
-    <address length="12" width="12" placeholder="Enter your full name" required></address>
-    
-    <h3>Payment Method</h3>
+        <label for="address">Complete Address</label><br>
+        <textarea id="address" rows="4" cols="30" placeholder="Enter your complete address" required></textarea>
+        <br><br>
 
-    <label>
-    <input type="radio" name="payment" value="GCash">GCash
-    </label> <br>
+        <h3>Payment Method</h3>
 
-    <label>
-    <input type="radio" name="payment" value="COD">Cash on Delivery
-    </label> <br>
+        <label>
+            <input type="radio" name="payment" value="GCash" required>GCash
+        </label> <br>
 
-    <h3>Order Summary</h3>
+        <label>
+            <input type="radio" name="payment" value="Cash on Delivery">Cash on Delivery
+        </label>
 
-    <p>Subtotal: <span id="subtotal">₱0.00</span></p>
-    <p>Shipping Fee: <span id="subtotal">₱0.00</span></p>
+        <h3>Order Summary</h3>
 
-    <p>Total Amount: <span id="subtotal">₱0.00</span></p><p>
+        <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+        <p>Shipping Fee: <span id="shipping">₱0.00</span></p>
+        <p>Total Amount: <span id="total">₱0.00</span></p> <br>
 
-    <button onclick="order()">PLACE ORDER</button>
+        <button type="submit">PLACE ORDER</button>
+        <button type="button" onclick="cancelOrder()">CANCEL</button>
 
-    <button onclick="cancel()">CANCEL</button>
+    </form>
 
-   
+    <script>
+
+    // Save checkout information
+    document.getElementById("checkoutForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        let customer = document.getElementById("fname").value;
+        let email = document.getElementById("email").value;
+        let number = document.getElementById("number").value;
+        let address = document.getElementById("address").value;
+
+        let payment = document.querySelector('input[name="payment"]:checked').value;
+
+        // Get actual purchase date
+        let orderDate = new Date().toLocaleDateString("en-PH", {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        });
+
+        // Save information
+        localStorage.setItem("customer", customer);
+        localStorage.setItem("email", email);
+        localStorage.setItem("number", number);
+        localStorage.setItem("address", address);
+        localStorage.setItem("payment", payment);
+        localStorage.setItem("orderDate", orderDate);
+
+        // Proceed to receipt
+        window.location.href = "Receipt.html";
+
+    });
+
+    function cancelOrder() {
+        window.location.href = "Shopping_Cart.html";
+    }
+
+    </script>
 
 </body>
 </html>

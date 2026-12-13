@@ -10,7 +10,7 @@ body {
   margin: 40px auto;
   padding: 25px;
   border: 1px solid #cccccc;
-  overflow: hidden;
+  overflow: auto;
 }
 
 h1 {
@@ -58,14 +58,9 @@ form {
   margin-top: 10px;
   background-color: #ffffff;
   border: 1px solid #cccccc;
-  padding: 15px;
+  padding: 10px;
 }
 
-fieldset {
-  border: none;
-  padding: 0;
-  margin-bottom: 10px;
-}
 
 label {
   display: block;
@@ -88,12 +83,61 @@ button {
   background-color: #1e3a8a;
   color: #ffffff;
   border: none;
-  padding: 8px;
-  font-size: 15px;
+  padding: 5px;
+  font-size: 13px;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:hover {
   background-color: #172554;
+}
+
+section {
+  float: left;
+  clear: left;
+  width: 420px;
+  margin-top: 10px;
+}
+
+h2 {
+  font-size: 18px;
+  color: #111827;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+section div {
+  float: left;
+  width: 165px;
+  padding: 10px;
+  margin-right: 12px;
+  text-align: center;
+}
+
+section img {
+  width: 130px;
+  height: 100px;
+  object-fit: cover;
+}
+
+section h3 {
+  font-size: 14px;
+  margin: 8px 0 4px 0;
+}
+
+section p {
+  float: none;
+  width: auto;
+  font-size: 14px;
+  margin: 0 0 8px 0;
+}
+
+section a {
+  display: block;
+  background-color: #1e3a8a;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 6px;
+  font-size: 13px;
 }

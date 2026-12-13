@@ -1,9 +1,12 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Receipt</title>
+    <link rel="stylesheet" href="Shopping_Cart.css">
 </head>
+
 <body>
     <h1>THREADS</h1>
     <p>ONLINE CLOTHING STORE</p>
@@ -11,62 +14,57 @@
     <h4>Thank you for your order!</h4>
     <p>Your purchase has been recorded.</p>
 
- <h2>ORDER INFORMATION</h2>
-<p>Order Number</p>
+    <h2>CUSTOMER DETAILS</h2>
 
- <script>
+    <p>Order Number: <span id="orderNumber"></span></p>
+    <p>Customer: <span id="customer"></span></p>
+    <p>Email: <span id="email"></span></p>
+    <p>Address: <span id="address"></span></p>
+    <p>Date: <span id="date"></span></p>
 
+    <script>
+        //order number
         function generateOrderNumber() {
-    let orderCount = Number(localStorage.getItem("orderCount")) || 0;
+            let orderCount = Number(localStorage.getItem("orderCount")) || 0;
 
-    orderCount++;
+            orderCount++;
 
-    localStorage.setItem("orderCount", orderCount);
+            localStorage.setItem("orderCount", orderCount);
 
-    return "#TH-" + String(orderCount).padStart(3, "0");
-}
-let orderNumber = generateOrderNumber();
+            return "#TH-" + String(orderCount).padStart(3, "0");
+        }
 
-console.log(orderNumber);
+        let orderNumber = generateOrderNumber();
+
+        document.getElementById("orderNumber").textContent = orderNumber;
+
+
+        // customer info
+        document.getElementById("customer").textContent =
+            localStorage.getItem("customer");
+
+        document.getElementById("email").textContent =
+            localStorage.getItem("email");
+
+        document.getElementById("address").textContent =
+            localStorage.getItem("address");
+
+
+        //purchase ddate
+        let purchaseDate = localStorage.getItem("purchaseDate");
+
+        if (!purchaseDate) {
+            purchaseDate = new Date().toISOString();
+            localStorage.setItem("purchaseDate", purchaseDate);
+        }
+
+        document.getElementById("date").textContent =
+            new Date(purchaseDate).toLocaleDateString("en-PH", {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            });
     </script>
- 
- <p>Date</p>
- 
- <h2>CUSTOMER INFORMATION</h2>
-<label for="">Customer Name</label>
-name
-<label for="">Email Address</label>
-email
-
-<h2>Delivery Address</h2>
-address
-
-<h2>ORDER DETAILS</h2>
-
-Item	Qty	Price
-Oversized Shirt	2	₱900
-Cargo Pants	1	₱650
-
-
-Subtotal
-
-₱1,550.00
-
-Shipping Fee
-
-₱50.00
-
-TOTAL PAID
-₱1,600.00
-
-
-PAYMENT INFORMATION
-Payment Method
-
-GCash
-
-THANK YOU!
-We appreciate your purchase at THREADS.
 
 </body>
 </html>
