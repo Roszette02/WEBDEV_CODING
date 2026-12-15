@@ -23,15 +23,15 @@
 
         <nav>
             <a href="HomePage.html">Home</a>
-            <a href="Shop_Page.css">Products</a>
+            <a href="Shop_Page.html">Products</a>
             <a href="About_Us_Page.html">About</a>
             <a href="Shopping_Cart.html">Cart 🛒</a>
         </nav>
     </header>
 
     <div class="search">
-        <input type="text" placeholder="Search products...">
-        <button>Search</button>
+        <input type="text" placeholder="Search products..." id="searchInput">
+        <button onclick="search()">Search</button>
     </div>
 
 <h2>Categories</h2>
@@ -348,8 +348,8 @@
 </script>
 
 <script>
+    
 function search() {
-
 
     let input = document.getElementById("searchInput").value.toLowerCase();
 
@@ -359,16 +359,15 @@ function search() {
 
         let name = cards[i].querySelector("h3").innerText.toLowerCase();
 
-
         if (name.includes(input)) {
-            cards[i].style.display = "block"; 
+            cards[i].style.display = "block";
         } else {
-            cards[i].style.display = "none"; 
+            cards[i].style.display = "none";
         }
     }
 }
-</script>
 
+</script>
 
 
 </html>
